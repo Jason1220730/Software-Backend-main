@@ -30,3 +30,4 @@ emailpassword: 163邮箱授权码
 
 如果 Yaml 编写无误，直接使用`python manage.py runserver`即可运行本项目。
 不过由于大作业要求前后端分离开发，所以运行后看不到任何页面，仅仅可以使用 Postman 测试。
+

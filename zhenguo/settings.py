@@ -19,24 +19,19 @@ import os
 # pymysql.version_info = (2, 2, 8, "final", 0)
 
 
-# Build paths inside the project like this: BASE_DIR / 'subdir'.
+# 根路径  BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
-
-
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/3.2/howto/deployment/checklist/
-
-# SECURITY WARNING: keep the secret key used in production secret!
+# 签名种子
 SECRET_KEY = 'django-insecure-wt6e6p34$!zb50j7j*%&v2r*rt4ybs_s65sacflbxelb=j5h_m'
-
-# SECURITY WARNING: don't run with debug turned on in production!
+# 调试打开 don't run with debug turned on in production!
 DEBUG = True
-
+# *代表运行的域名
 ALLOWED_HOSTS = ['*']
 
 
-# Application definition
-
+# 应用注册表：6 个业务 App + 内置应用
 INSTALLED_APPS = [
 	'user',
 	'good',
@@ -53,6 +48,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
 ]
 
+#中间件 请求/响应处理链
 MIDDLEWARE = [
 	'corsheaders.middleware.CorsMiddleware',
 	'django.middleware.common.CommonMiddleware',
@@ -64,14 +60,12 @@ MIDDLEWARE = [
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
-
 CORS_ALLOW_CREDENTIALS = True  # 允许携带cookie
 CORS_ORIGIN_ALLOW_ALL = True   # 允许所有源访问
 CORS_ORIGIN_WHITELIST = (
     'http://127.0.0.1:8000',    #设置白名单
     'http://localhost:8000',
 )
-
 CORS_ALLOW_METHODS = (
     'DELETE',                 #允许的方法
     'GET',
@@ -81,7 +75,6 @@ CORS_ALLOW_METHODS = (
     'PUT',
     'VIEW',
 )
-
 CORS_ALLOW_HEADERS = (
     'XMLHttpRequest',
     'X_FILENAME',
@@ -96,8 +89,8 @@ CORS_ALLOW_HEADERS = (
     'Pragma',
 )
 
+#路由表
 ROOT_URLCONF = 'zhenguo.urls'
-
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
@@ -113,7 +106,7 @@ TEMPLATES = [
         },
     },
 ]
-
+#生产服务器入口
 WSGI_APPLICATION = 'zhenguo.wsgi.application'
 
 
@@ -187,14 +180,18 @@ APPEND_SLASH = True
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
-# Email settings
-EMAIL_HOST = "smtp.163.com"						# 服务器
-EMAIL_USE_SSL = True							# 服务器端设置
-EMAIL_PORT = 465								# 本地为25,服务器为465
-EMAIL_HOST_USER = "your_email@example.com"			# 账号
-EMAIL_HOST_PASSWORD = "your_email_password"	# 密码 (注意：这里的密码指的是授权码)
-EMAIL_USE_TLS = False							# 一般都为False
-EMAIL_FROM = "your_email@example.com"				# 邮箱来自
+# Email settings —— 网易 126 邮箱
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+EMAIL_HOST = 'smtp.126.com'          # 126 专用服务器（smtp.163.com 也可用，两者共用后台）
+EMAIL_PORT = 465                     # 465=SSL；若用 25 则必须配 TLS
+EMAIL_USE_SSL = True                 # 与 465 端口配对，二者必须一致
+EMAIL_USE_TLS = False                # SSL 模式下必须为 False
+EMAIL_HOST_USER = 'xpl226@126.com'   # 登录账号（完整地址）
+EMAIL_HOST_PASSWORD = 'RDjinC8rWA5NvdSM'    # 不是登录密码！是 SMTP 授权码
+EMAIL_FROM = 'xpl226@126.com'        # 必须与 EMAIL_HOST_USER 完全一致
+DEFAULT_FROM_EMAIL = EMAIL_FROM      # Django 内部默认发件人，建议一起设
+
+# python -c "import smtplib; s=smtplib.SMTP_SSL('smtp.126.com',465);s.login('xpl226@126.com','RDjinC8rWA5NvdSM'); print('OK')"
 
 # Media settings
 MEDIA_SERVER = 'http://123.57.194.168:8000'

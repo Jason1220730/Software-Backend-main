@@ -6,3 +6,4 @@ Pillow #Diango处理图像需要用到的库
 # mysql一直有一个错误解决不了，暂时先使用sqlite数据库
 #mysqlclient>=2.2.1
 #pymysql
+

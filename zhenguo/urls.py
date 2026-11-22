@@ -26,8 +26,12 @@ from message.views import *
 from trade.views import *
 from inform.views import *
 from django.views import static
+from zhenguo.index import home as index
+
+
 
 urlpatterns = [
+	path('', index, name='index'),
 	path('user/login/', login, name='login'),
 	path('user/register/', register, name='register'),
 	path('user/email/', email, name='email'),

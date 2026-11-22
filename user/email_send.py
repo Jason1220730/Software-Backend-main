@@ -24,7 +24,7 @@ def SendCodeEmail(email):
 	email_title = "小型二手货交易平台注册激活验证码"
 	email_body = "欢迎您注册小型二手货交易平台!\n"
 	email_body += "您的邮箱注册验证码为：{0}, 该验证码有效时间为两分钟，请及时进行验证.\n".format(code)
-	email_body += "如果您从未注册过榛果交易平台,请忽略该邮件."
+	email_body += "如果您从未注册过此交易平台,请忽略该邮件."
 
 	send_status = send_mail(email_title, email_body, settings.EMAIL_FROM, [email])
 	return send_status

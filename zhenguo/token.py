@@ -10,14 +10,14 @@ def GetToken(name, level):
 
 def Check(token):
 	try:
-		s = decode(token[1:-1],  'secret_key', algorithm='HS256')
+		s = decode(token, 'secret_key', algorithms=['HS256'])
 	except:
 		return -1
 	return s.get('id',-1)
 
 def TokenLevel(token):
 	try:
-		s = decode(token[1:-1],  'secret_key', algorithm='HS256')
+		s = decode(token, 'secret_key', algorithms=['HS256'])
 	except:
 		return -1
 	return s.get('level',-998244353)
