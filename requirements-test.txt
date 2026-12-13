@@ -1,0 +1,5 @@
+# pytest 接口自动化测试依赖（独立于项目原有 requirements.txt）
+# 安装：python -m pip install -r requirements-test.txt
+pytest>=8.0
+requests>=2.31
+pytest-html>=4.1
